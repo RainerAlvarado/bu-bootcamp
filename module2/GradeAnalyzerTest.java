@@ -46,4 +46,21 @@ public class GradeAnalyzerTest
 
         assertEquals(87.5, GradeAnalyzer.calculateAverage(scores), 0.001);
     }
+
+    @Test
+    void calculateAverage_tenScores_returnsExactAverage()
+    {
+        ArrayList<Integer> scores = new ArrayList<>(
+                Arrays.asList(91, 84, 77, 52, 100, 68, 89, 59, 95, 73));
+
+        assertEquals(78.8, GradeAnalyzer.calculateAverage(scores), 0.001);
+    }
+
+    @Test
+    void calculateAverage_lowestAndHighestPossibleScores_returnsFifty()
+    {
+        ArrayList<Integer> scores = new ArrayList<>(Arrays.asList(0, 100));
+
+        assertEquals(50.0, GradeAnalyzer.calculateAverage(scores), 0.001);
+    }
 }
